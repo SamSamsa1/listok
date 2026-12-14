@@ -29,6 +29,11 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://tester:ci_only@127.0.0.1:5432/notes_test
       - run: docker build -t listok .
-      - run: |
+      - name: Проверить готовность контейнера и выполнить 12 запросов Postman
+        run: |
           docker run -d --name listok-ci -p 127.0.0.1:8000:8000 listok
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 -fsS http://127.0.0.1:8000/health
+          python scripts/smoke.py http://127.0.0.1:8000
+      - name: Показать логи контейнера при ошибке
+        if: failure()
+        run: docker logs listok-ci || true
