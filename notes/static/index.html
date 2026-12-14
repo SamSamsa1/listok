@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Листок — заметки</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><span aria-hidden="true">✦</span>Листок</div>
+  <button class="primary" id="newNote">＋ Новая заметка</button>
+  <nav aria-label="Фильтры">
+    <button id="all" class="selected">Все заметки</button>
+    <button id="pins">Закреплённые</button>
+  </nav>
+  <div class="group"><h2>Категории</h2><button id="newCat" aria-label="Создать категорию">＋</button></div>
+  <div id="categories"></div>
+  <footer>Ключ блокнота хранится в этом браузере. Если очистить данные сайта, доступ к записям пропадёт.</footer>
+</aside>
+<main>
+<header><h1 id="heading">Все заметки</h1><input id="query" type="search" maxlength="120" placeholder="Поиск по заметкам" aria-label="Поиск"></header>
+<p id="status" role="status"></p>
+<div id="items"></div>
+<div id="empty" hidden><h2>Здесь пока пусто</h2><p>Запишите идею или план на сегодня.</p><button id="start">Создать заметку</button> <button id="demo">Загрузить примеры</button></div>
+<div id="pager" hidden><button id="prev">Назад</button><span id="current"></span><button id="next">Далее</button></div>
+</main>
+</div>
+<dialog id="editor">
+<form id="noteForm">
+  <h2 id="editorTitle">Новая заметка</h2>
+  <label>Заголовок<input id="title" maxlength="120" required autofocus></label>
+  <label>Текст<textarea id="body" rows="7" maxlength="10000"></textarea></label>
+  <label>Категория<select id="cat"></select></label>
+  <label class="inline"><input id="pin" type="checkbox"> Закрепить в начале списка</label>
+  <p role="alert"></p>
+  <div class="actions"><button type="button" class="danger" id="remove">Удалить</button><button type="button" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+</form>
+</dialog>
+<dialog id="categoryDialog">
+<form id="categoryForm"><h2>Новая категория</h2>
+  <label>Название<input id="name" maxlength="60" required autofocus></label>
+  <p role="alert"></p><div class="actions"><button type="button" data-close>Отмена</button><button class="primary">Создать</button></div>
+</form></dialog>
+</body></html>
