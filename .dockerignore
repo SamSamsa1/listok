@@ -1,0 +1,7 @@
+*
+!notes/
+!notes/**
+!requirements.txt
+!wsgi.py
+**/__pycache__/
+**/*.pyc

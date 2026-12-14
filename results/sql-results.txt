@@ -1,0 +1,12 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+ title  | pinned | category 
+--------+--------+----------
+ ╨Ч╨░╤Й╨╕╤В╨░ | t      | ╨Я╤А╨░╨║╤В╨╕╨║╨░
+(1 row)
+
+DELETE 1
+DELETE 1
+ROLLBACK

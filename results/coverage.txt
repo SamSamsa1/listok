@@ -1,0 +1,9 @@
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+logs\__init__.py        0      0   100%
+logs\analyze.py        66     17    74%   62, 67-71, 75-86
+notes\__init__.py      67      1    99%   82
+notes\models.py        35      1    97%   44
+notes\routes.py       100      0   100%
+-------------------------------------------------
+TOTAL                 268     19    93%
